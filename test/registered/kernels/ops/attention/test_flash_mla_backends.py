@@ -541,9 +541,7 @@ class TestEntryPointDispatch(_SM120TestCase):
             (num_pages, page_size, 1, _BYTES_PER_TOKEN),
             (padded_page_bytes, _BYTES_PER_TOKEN, _BYTES_PER_TOKEN, 1),
         )
-        extra_cache, _ = _build_kvcache(
-            num_pages, 64, device=self.device, seed=37
-        )
+        extra_cache, _ = _build_kvcache(num_pages, 64, device=self.device, seed=37)
 
         boundary_slots = torch.tensor(
             [0, 1, 63, 64, 65, 127, 128, 255, 256, 257, 511, 512, 767, -1],
@@ -605,9 +603,7 @@ class TestEntryPointDispatch(_SM120TestCase):
                             extra_indices_in_kvcache=(
                                 extra_indices if dual_cache else None
                             ),
-                            extra_topk_length=(
-                                extra_topk_len if dual_cache else None
-                            ),
+                            extra_topk_length=(extra_topk_len if dual_cache else None),
                         )
 
                         with (

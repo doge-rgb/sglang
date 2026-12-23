@@ -10,7 +10,7 @@ from sglang.kernels.ops.attention.flash_mla_sm120 import (
     flashinfer_dsv4_decode_supports_num_heads,
     flashinfer_sparse_mla_forward,
 )
-from sglang.srt.runtime_context import get_resources, reset_context
+from sglang.srt.runtime_context import reset_context
 from sglang.test.ci.ci_register import register_cpu_ci
 
 register_cpu_ci(est_time=0, suite="base-a-test-cpu")
@@ -133,8 +133,8 @@ class TestFlashInferSparseMLAAdapter(unittest.TestCase):
         }
         sm120 = ModuleType("flashinfer.mla._sparse_mla_sm120")
         sm120._DECODE_MAX_TOKENS = 64
-        sm120._decode_scratch_heads = (
-            lambda h: 8 if h == 8 else ((int(h) + 15) // 16) * 16
+        sm120._decode_scratch_heads = lambda h: (
+            8 if h == 8 else ((int(h) + 15) // 16) * 16
         )
         sm120._sparse_mla_sm120_paged_attention = fake_paged_attention
         mla._sparse_mla_sm120 = sm120
