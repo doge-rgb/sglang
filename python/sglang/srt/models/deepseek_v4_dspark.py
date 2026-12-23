@@ -245,9 +245,7 @@ class DSparkAttention(MqaAttentionBase):
             and hidden_states.shape[0] <= self._multi_stream_bs_limit
         )
 
-        kernel_num_heads = self._kernel_num_heads(
-            hidden_states.shape[0], attn_backend
-        )
+        kernel_num_heads = self._kernel_num_heads(hidden_states.shape[0], attn_backend)
         local_q_heads = kernel_num_heads == self.n_local_heads
         q_padded: Optional[torch.Tensor] = None
         q_out: Optional[torch.Tensor] = None
